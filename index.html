@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valentine của tụi mình 💗</title>
+
+<style>
+body{
+  margin:0;
+  font-family: system-ui, Arial;
+  background:#0f0f18;
+  color:white;
+  overflow-x:hidden;
+}
+
+.wrap{
+  max-width:1000px;
+  margin:auto;
+  padding:24px;
+}
+
+h1{
+  font-size:36px;
+  margin-bottom:8px;
+}
+
+p{
+  color:#d6d6d6;
+  line-height:1.6;
+}
+
+.card{
+  background:#1a1a28;
+  border-radius:18px;
+  padding:20px;
+  margin-top:18px;
+}
+
+.hero{
+  position:relative;
+  height:420px;
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.hero img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.caption{
+  position:absolute;
+  bottom:14px;
+  left:14px;
+  background:rgba(0,0,0,.4);
+  padding:10px 14px;
+  border-radius:12px;
+  font-size:14px;
+}
+
+.thumbs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:12px;
+}
+
+.thumbs img{
+  width:100%;
+  border-radius:12px;
+  cursor:pointer;
+}
+
+button{
+  background:#ff4d8d;
+  border:none;
+  color:white;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  margin-right:6px;
+}
+
+.lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.8);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.lightbox img{
+  max-width:90%;
+  max-height:80%;
+  border-radius:16px;
+}
+
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="heart"></canvas>
+
+<div class="wrap">
+
+<h1>Valentine nè bé iu của anh 💗</h1>
+<p>
+Anh phải dìa quê nên hông có gì nhiều, chỉ là gom mấy tấm hình tụi mình lại,
+rồi kỉ niệm valentine hoi hihi:>.
+</p>
+
+<div class="card">
+  <div class="hero">
+    <img id="heroImg" src="img1.jpg">
+    <div class="caption" id="caption">Ở bên nhau là thấy bùng cháy rồi.</div>
+  </div>
+
+  <div style="margin-top:12px">
+    <button onclick="prev()">⬅</button>
+    <button onclick="next()">➡</button>
+    <button onclick="play()">▶</button>
+    <button onclick="pause()">⏸</button>
+  </div>
+
+  <div class="thumbs" id="thumbs"></div>
+</div>
+
+<div class="card">
+<p>
+Cảm ơn bé vì vẫn ở đây, vẫn chịu đựng cái thằng hay khùng khùng như anh 😌  
+Chúc tụi mình cứ bình thường thôi, mà bình thường lâu lâu là được.  
+Không cần hoàn hảo, chỉ cần còn muốn ở cạnh nhau là đủ rồi.
+</p>
+
+<p style="margin-top:10px">— Việt</p>
+</div>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeBox()">
+<img id="bigImg">
+</div>
+
+<script>
+const photos=[
+ {src:"img1.jpg",cap:"Ở bên nhau là thấy bùng cháy rồi."},
+ {src:"img2.jpg",cap:"luôn luôn yêu bé yêu của anh:>>"},
+ {src:"img3.jpg",cap:"Anh sẽ luôn bên bé:>, có bận thì anh sẽ bù cho bé <3."},
+ {src:"img4.jpg",cap:"Bé iu của anh luôn đẹp nhất trong mắt anh."},
+ {src:"img5.jpg",cap:"Cám ơn bé vì bên anh nhó:>"},
+ {src:"img6.jpg",cap:"Yêu bé vãi ò."}
+]
+
+let i=0, timer=null
+
+function show(){
+ heroImg.src=photos[i].src
+ caption.innerText=photos[i].cap
+}
+
+function next(){ i=(i+1)%photos.length; show() }
+function prev(){ i=(i-1+photos.length)%photos.length; show() }
+
+function play(){
+ if(timer) return
+ timer=setInterval(next,3000)
+}
+
+function pause(){
+ clearInterval(timer)
+ timer=null
+}
+
+function openBox(src){
+ bigImg.src=src
+ lightbox.style.display="flex"
+}
+
+function closeBox(){
+ lightbox.style.display="none"
+}
+
+photos.forEach((p,index)=>{
+ let img=document.createElement("img")
+ img.src=p.src
+ img.onclick=()=>openBox(p.src)
+ thumbs.appendChild(img)
+})
+
+show()
+
+// falling hearts
+const c=document.getElementById("heart")
+const ctx=c.getContext("2d")
+
+function resize(){
+ c.width=innerWidth
+ c.height=innerHeight
+}
+resize()
+onresize=resize
+
+let hearts=Array.from({length:30},()=>({
+ x:Math.random()*c.width,
+ y:Math.random()*c.height,
+ s:12+Math.random()*20,
+ v:1+Math.random()*2
+}))
+
+function draw(){
+ ctx.clearRect(0,0,c.width,c.height)
+ hearts.forEach(h=>{
+  ctx.font=h.s+"px Arial"
+  ctx.fillText("💗",h.x,h.y)
+  h.y+=h.v
+  if(h.y>c.height) h.y=-20
+ })
+ requestAnimationFrame(draw)
+}
+draw()
+</script>
+
+</body>
+</html>
